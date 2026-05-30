@@ -8,7 +8,7 @@ Built for the Purplle Tech Challenge 2026 — Round 2.
 
 ```bash
 # 1. Clone the repository
-git clone <repo-url> && cd store-intelligence
+git clone https://github.com/akshay-25-dev/Intelligent_Store.git && cd Intelligent_Store
 
 # 2. Place your dataset
 # Copy the CCTV clips, store_layout.json, pos_transactions.csv,
@@ -156,3 +156,16 @@ Environment variables (set in docker-compose.yml):
 - **Containerization**: Docker, Docker Compose
 - **Dashboard**: Vanilla HTML/CSS/JS with real-time polling
 - **Testing**: pytest, httpx, pytest-cov
+
+## Live Dashboard (Part E)
+
+The live dashboard is available at **http://localhost:8000/dashboard/** after starting the API.
+
+Features:
+- Real-time metrics cards (visitors, conversion, queue depth, abandonment, basket value)
+- Animated conversion funnel (Entry → Zone Visit → Billing → Purchase)
+- Zone heatmap with color-coded intensity scores (0-100)
+- Active anomaly alerts with severity levels and suggested actions
+- Zone dwell time comparison bars
+- Auto-refresh every 5 seconds
+- Store selector dropdown
