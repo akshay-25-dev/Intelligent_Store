@@ -1,0 +1,76 @@
+{
+  "STORE_PUR_001": {
+    "store_name": "Purplle Store Bangalore",
+    "store_id": "STORE_PUR_001",
+    "cameras": {
+      "CAM_ENTRY_01": {
+        "camera_id": "CAM_ENTRY_01",
+        "type": "ENTRY",
+        "source_file": "CAM 1.mp4",
+        "description": "Main entrance camera"
+      },
+      "CAM_FLOOR_01": {
+        "camera_id": "CAM_FLOOR_01",
+        "type": "FLOOR",
+        "source_file": "CAM 2.mp4",
+        "description": "Floor camera - main aisle"
+      },
+      "CAM_FLOOR_02": {
+        "camera_id": "CAM_FLOOR_02",
+        "type": "FLOOR",
+        "source_file": "CAM 3.mp4",
+        "description": "Floor camera - product zones"
+      },
+      "CAM_BILLING_01": {
+        "camera_id": "CAM_BILLING_01",
+        "type": "BILLING",
+        "source_file": "CAM 4.mp4",
+        "description": "Billing counter camera"
+      },
+      "CAM_BILLING_02": {
+        "camera_id": "CAM_BILLING_02",
+        "type": "BILLING",
+        "source_file": "CAM 5.mp4",
+        "description": "Second billing counter camera"
+      }
+    },
+    "zones": [
+      {
+        "zone_id": "ENTRANCE",
+        "name": "Entrance / Exit",
+        "polygon": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+        "camera": "CAM_ENTRY_01"
+      },
+      {
+        "zone_id": "SKINCARE",
+        "name": "Skincare Section",
+        "polygon": [[0.0, 0.0], [0.5, 0.0], [0.5, 0.5], [0.0, 0.5]],
+        "camera": "CAM_FLOOR_01"
+      },
+      {
+        "zone_id": "HAIRCARE",
+        "name": "Haircare Section",
+        "polygon": [[0.5, 0.0], [1.0, 0.0], [1.0, 0.5], [0.5, 0.5]],
+        "camera": "CAM_FLOOR_01"
+      },
+      {
+        "zone_id": "FRAGRANCE",
+        "name": "Fragrance Section",
+        "polygon": [[0.0, 0.5], [0.5, 0.5], [0.5, 1.0], [0.0, 1.0]],
+        "camera": "CAM_FLOOR_02"
+      },
+      {
+        "zone_id": "MAKEUP",
+        "name": "Makeup Section",
+        "polygon": [[0.5, 0.5], [1.0, 0.5], [1.0, 1.0], [0.5, 1.0]],
+        "camera": "CAM_FLOOR_02"
+      },
+      {
+        "zone_id": "BILLING",
+        "name": "Billing / Checkout",
+        "polygon": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+        "camera": "CAM_BILLING_01"
+      }
+    ]
+  }
+}

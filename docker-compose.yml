@@ -1,0 +1,33 @@
+# ============================================
+# Store Intelligence System — Docker Compose
+# ============================================
+# Usage:
+#   docker compose up -d        → Start the API
+#   docker compose logs -f api  → Stream logs
+#   docker compose down         → Stop everything
+# ============================================
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: store-intelligence-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    environment:
+      - DATABASE_PATH=/app/data/store_intelligence.db
+      - POS_DATA_PATH=/app/data/pos_transactions.csv
+      - STORE_LAYOUT_PATH=/app/data/store_layout.json
+      - LOG_LEVEL=INFO
+      - ENVIRONMENT=production
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped

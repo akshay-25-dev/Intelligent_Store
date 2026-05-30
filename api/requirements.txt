@@ -1,0 +1,17 @@
+# ============================================
+# API-only dependencies (for Docker container)
+# The detection pipeline runs on host, not in Docker
+# ============================================
+
+# --- Web Framework ---
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+python-multipart>=0.0.12
+
+# --- Data Processing ---
+numpy>=1.26.0
+pandas>=2.2.0
+
+# --- Utilities ---
+orjson>=3.10.0

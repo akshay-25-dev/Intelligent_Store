@@ -1,0 +1,62 @@
+# ============================================
+# Git Ignore — Store Intelligence System
+# ============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dataset (do not commit video files)
+CCTV Footage/
+data/clips/
+data/*.mp4
+data/*.avi
+data/*.mkv
+data/*.mov
+
+# Database
+*.db
+*.db-wal
+*.db-shm
+
+# Output
+output/
+*.jsonl
+
+# Docker
+.dockerignore
+
+# Environment
+.env
+.env.local
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+
+# YOLOv8 model weights (downloaded at runtime)
+*.pt
+runs/
