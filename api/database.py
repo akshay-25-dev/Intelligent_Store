@@ -289,6 +289,20 @@ class DatabaseManager:
     # Metrics Queries
     # ============================================
 
+    def get_latest_event_date(self, store_id: str) -> Optional[str]:
+        """Get the date of the most recent event for a store."""
+        with self.get_db() as conn:
+            row = conn.execute(
+                """
+                SELECT MAX(substr(timestamp, 1, 10)) as latest_date
+                FROM events
+                WHERE store_id = ?
+                """,
+                (store_id,)
+            ).fetchone()
+            return row["latest_date"] if row and row["latest_date"] else None
+
+
     def get_unique_visitors(self, store_id: str, date: Optional[str] = None) -> int:
         """Count unique non-staff visitors for a given date."""
         date = date or datetime.now(timezone.utc).strftime("%Y-%m-%d")

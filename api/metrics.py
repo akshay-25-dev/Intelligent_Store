@@ -48,9 +48,9 @@ async def get_metrics(
     """Compute and return real-time metrics for a store."""
     db = get_database()
 
-    # Default to today's date
+    # Default to latest event date for this store (not today)
     if not date:
-        date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        date = db.get_latest_event_date(store_id) or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     # Unique non-staff visitors
     unique_visitors = db.get_unique_visitors(store_id, date)

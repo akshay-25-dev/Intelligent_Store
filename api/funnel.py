@@ -48,7 +48,7 @@ async def get_funnel(
     db = get_database()
 
     if not date:
-        date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        date = db.get_latest_event_date(store_id) or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     funnel_data = db.get_funnel_data(store_id, date)
 
